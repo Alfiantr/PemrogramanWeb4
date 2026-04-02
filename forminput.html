@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form input</title>
+</head>
+
+<body>
+    <h1>Form Input Data</h1>
+    <form id="dataForm">
+        <label for="inputData">Masukkan Data:</label>
+        <input type="text" id="inputData" placeholder="Tulis sesuatu...">
+        <button type="submit">Kirim</button>
+    </form>
+    <div class="output" id="output"></div>
+
+
+    <!-- Kode JavaScript akan ditambahkan di sini -->
+    <script>
+
+        // Ambil elemen form dan output
+        const form = document.getElementById('dataForm');
+        const output = document.getElementById('output');
+
+        // Tambahkan event listener untuk menangani pengiriman form
+        form.addEventListener('submit', function (event) {
+            // Mencegah form dari pengiriman default
+            event.preventDefault();
+
+            // Ambil nilai dari input
+            const inputData = document.getElementById('inputData').value;
+
+            // Validasi: Cek apakah input kosong
+            if (inputData.trim() === '') {
+                alert('Data tidak boleh kosong!');
+            } else {
+                // Tampilkan data di elemen output
+                output.textContent = 'Data yang dimasukkan: ' + inputData;
+                // Kosongkan input setelah pengiriman
+                document.getElementById('inputData').value = '';
+            }
+        });
+    </script>
+</body>
+
+</html>

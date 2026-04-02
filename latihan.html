@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 4</title>
+</head>
+<body>
+        <h1 id="satu"></h1>
+	<script type="text/javascript">
+		document.getElementById('satu').innerHTML = "Selamat Datang";
+    </script>
+
+    <button id="alertButton">Klik Saya!</button>
+    <script type="text/javascript">
+        // Ambil elemen tombol
+        const button = document.getElementById('alertButton');
+        button.addEventListener('click', function() {
+            alert('Halo Alfian');
+        });
+    </script>
+
+    <br><br>
+    <script type="text/javascript">
+
+			// Contoh sintaks JS 
+			var nama = "Alfian"; // Menggunakan var
+			let umur = 20;     // Menggunakan let
+			const negara = "Indonesia"; // Menggunakan const  // Undefined
+
+			document.write(nama) ;
+			document.write("<br>");	
+			document.write(umur);
+			document.write("<br>");
+			document.write(negara);
+
+
+			document.write("<br>"); // Baris Baru
+			document.write("<br>");
+			document.write("<br>");
+			
+			// Contoh sintaks JS Aritmatika
+			let a = 10
+			let b = 5
+			document.write(a + b); document.write("<br>");
+			document.write(a - b); document.write("<br>");
+			document.write(a * b); document.write("<br>");
+			document.write(a / b); document.write("<br>");
+			document.write(a % b); document.write("<br>");
+
+	</script>
+    <br><br>
+    <div id ='sim'> </div>
+   <script type = "text/javascript">
+   	// Contoh sintaks JS Konditional
+      let hasil;
+      let age = 27;
+      if( age >= 18 ) {
+         hasil = "Bisa Bikin SIM Mobil/Motor";
+      } else {
+      	hasil = "Masih dibawah Umur";
+      }
+	  document.getElementById("sim").innerHTML = hasil;
+   </script>
+   <br><br>
+   <h2 id = "tanggal"> </h2>
+	<script>
+		//Get fungsi date dari sistem
+	   const date = new Date();
+	   document.getElementById("tanggal").innerHTML = 
+	      "Tanggal Hari ini : " + date;
+	</script>
+
+
+    
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h3 style="text-align:center;">Form Input Data Mahasiswa</h3>
+
+    <table class="form-table">
+        <tr>
+            <td>NIM:</td>
+            <td><input type="text" id="nim" placeholder="Masukkan NIM"></td>
+        </tr>
+        <tr>
+            <td>Nama:</td>
+            <td><input type="text" id="nama" placeholder="Masukkan Nama"></td>
+        </tr>
+        <tr>
+            <td>Kelas:</td>
+            <td><input type="text" id="kelas" placeholder="Masukkan Kelas"></td>
+        </tr>
+        <tr>
+            <td>Gender:</td>
+            <td>
+                <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+                <input type="radio" name="gender" value="Perempuan"> Perempuan
+            </td>
+        </tr>
+        <tr>
+            <td>Peminatan:</td>
+            <td>
+                <select id="peminatan">
+                    <option value="">Pilih Peminatan</option>
+                    <option>Data Sains</option>
+                    <option>Software</option>
+                    <option>Jaringan</option>
+                </select>
+            </td>
+        </tr>
+    </table>
+
+    <button class="btn" onclick="tambahData()">Kirim</button>
+
+    <br><br>
+
+    <table id="tabelData">
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Gender</th>
+            <th>Peminatan</th>
+        </tr>
+    </table>
+
+    <script>
+        // Tanggal otomatis
+        function tampilTanggal() {
+            const hari = new Date();
+            document.getElementById("tanggal").innerHTML =
+                "Tanggal Hari ini : " + hari.toString();
+        }
+
+        tampilTanggal();
+
+        // Tambah data ke tabel
+        function tambahData() {
+            let nim = document.getElementById("nim").value;
+            let nama = document.getElementById("nama").value;
+            let kelas = document.getElementById("kelas").value;
+            let peminatan = document.getElementById("peminatan").value;
+
+            let gender = "";
+            let radios = document.getElementsByName("gender");
+            for (let i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    gender = radios[i].value;
+                }
+            }
+
+            let tabel = document.getElementById("tabelData");
+            let row = tabel.insertRow();
+
+            row.insertCell(0).innerHTML = nim;
+            row.insertCell(1).innerHTML = nama;
+            row.insertCell(2).innerHTML = kelas;
+            row.insertCell(3).innerHTML = gender;
+            row.insertCell(4).innerHTML = peminatan;
+        }
+    </script>
+</body>
+
+</html>
